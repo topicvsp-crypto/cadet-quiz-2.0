@@ -2,41 +2,47 @@ import { useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from './supabaseClient';
 
 export default function App() {
-  const [items, setItems] = useState([]);
+  const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    async function loadData() {
+    async function loadTests() {
       if (!isSupabaseConfigured || !supabase) {
-        setError('Не задані VITE_SUPABASE_URL або VITE_SUPABASE_ANON_KEY.');
+        setErrorMsg('Не налаштовано змінні Supabase');
         setLoading(false);
         return;
       }
 
-      const { data, error: dbError } = await supabase
-        .from('questions') // Замініть на точну назву вашої таблиці в Supabase
+      const { data, error } = await supabase
+        .from('tests')
         .select('*');
 
-      if (dbError) {
-        setError(dbError.message);
+      if (error) {
+        setErrorMsg(error.message);
       } else {
-        setItems(data || []);
+        setTests(data || []);
       }
-
       setLoading(false);
     }
 
-    loadData();
+    loadTests();
   }, []);
 
-  if (loading) return <p>Завантаження...</p>;
-  if (error) return <p>Помилка: {error}</p>;
+  if (loading) return <p>Завантаження тем...</p>;
+  if (errorMsg) return <p>Помилка: {errorMsg}</p>;
 
   return (
-    <div>
+    <main>
       <h1>Вікторина курсантів</h1>
-      <p>Записів у базі: {items.length}</p>
-    </div>
+      <h2>Теми тестів</h2>
+      <ul>
+        {tests.map((test, index) => (
+          <li key={test.id ?? index}>
+            {test.title ?? test.name ?? `Тема #${index + 1}`}
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }
