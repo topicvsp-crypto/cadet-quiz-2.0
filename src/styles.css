@@ -71,6 +71,55 @@ body {
   border-color: var(--primary);
 }
 
+.topic-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topic-toggle {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.topic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8125em;
+  font-weight: 400;
+}
+
+.topic-toggle.active .topic-meta {
+  color: var(--ok-bg);
+}
+
+.topic-toggle:hover:not(.active) {
+  border-color: var(--accent);
+}
+
+.topic-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.question-list {
+  margin: 16px 0;
+  padding-inline-start: 24px;
+}
+
+.question-options {
+  margin-bottom: 16px;
+  padding-inline-start: 20px;
+}
+
 .card {
   background: var(--card);
   border: 1px solid var(--border);
